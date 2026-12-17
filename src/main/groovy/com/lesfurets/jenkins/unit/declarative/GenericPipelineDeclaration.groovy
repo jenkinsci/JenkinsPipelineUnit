@@ -47,6 +47,15 @@ abstract class GenericPipelineDeclaration {
         return null
     }
 
+    /**
+     * Marks the build as failed. Called when a step throws, so that the post section
+     * sees the same build result as it would in Jenkins (failure instead of success).
+     */
+    static void recordFailure(Object delegate) {
+        delegate.binding.variables.currentBuild.result = 'FAILURE'
+        delegate.binding.variables.currentBuild.currentResult = 'FAILURE'
+    }
+
     def agent(Object o) {
         this.agent = new AgentDeclaration().with { it.label = o; it }
     }
