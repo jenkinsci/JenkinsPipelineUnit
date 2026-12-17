@@ -22,7 +22,7 @@ class ParallelDeclaration extends GenericPipelineDeclaration {
 
     def execute(Object delegate) {
         super.execute(delegate)
-        this.stages.entrySet().forEach { e ->
+        this.stages.entrySet().each { e ->
             e.value.execute(delegate)
         }
     }

@@ -1,7 +1,6 @@
 package com.lesfurets.jenkins.unit.declarative
 
 import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.Test
 
 import static org.junit.jupiter.api.Assertions.assertThrows
@@ -721,7 +720,6 @@ class TestDeclarativePipeline extends DeclarativePipelineTest {
         assertJobStatusSuccess()
     }
 
-    @Disabled('Fails until #791 is fixed')
     @Test void should_run_post_when_step_throws() throws Exception {
         // A failing sh mock throws an exception, like the real sh step does
         helper.addShMock('foo', 'mocked failing command', 127)

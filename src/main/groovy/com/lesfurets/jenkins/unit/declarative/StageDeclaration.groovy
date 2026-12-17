@@ -82,7 +82,7 @@ class StageDeclaration extends GenericPipelineDeclaration {
                 }
                 executeWith(delegate, cl)
 
-                this.stages.entrySet().forEach { e ->
+                this.stages.entrySet().each { e ->
                     e.value.execute(delegate)
                 }
             } catch (Throwable t) {

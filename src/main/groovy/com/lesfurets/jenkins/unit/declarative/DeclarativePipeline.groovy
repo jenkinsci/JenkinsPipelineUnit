@@ -47,12 +47,12 @@ class DeclarativePipeline extends GenericPipelineDeclaration {
     def execute(Object delegate) {
         try {
             super.execute(delegate)
-            this.options.forEach {
+            this.options.each {
                 executeOn(delegate, it)
             }
             this.agent?.execute(delegate)
             executeOn(delegate, this.triggers)
-            this.stages.entrySet().forEach { e ->
+            this.stages.entrySet().each { e ->
                 e.value.execute(delegate)
             }
         } catch (Throwable t) {
