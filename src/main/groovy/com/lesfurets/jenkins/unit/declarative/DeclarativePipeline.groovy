@@ -55,6 +55,9 @@ class DeclarativePipeline extends GenericPipelineDeclaration {
             this.stages.entrySet().forEach { e ->
                 e.value.execute(delegate)
             }
+        } catch (Throwable t) {
+            recordFailure(delegate)
+            throw t
         } finally {
             this.post?.execute(delegate)
         }
