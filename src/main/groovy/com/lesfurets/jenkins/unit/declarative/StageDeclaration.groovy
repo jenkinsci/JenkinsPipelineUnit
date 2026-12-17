@@ -66,27 +66,27 @@ class StageDeclaration extends GenericPipelineDeclaration {
         }
 
         if (!when || when.execute(delegate)) {
-            super.execute(delegate)
+            try {
+                super.execute(delegate)
 
-            // TODO handle credentials
+                // TODO handle credentials
 
-            if (parallel) {
-                parallel.execute(delegate)
-            }
+                if (parallel) {
+                    parallel.execute(delegate)
+                }
 
-            Closure stageBody = { agent?.execute(delegate) }
-            Closure cl = { stage("$name", stageBody) }
-            if (steps) {
-                stageBody =  stageBody >> steps.rehydrate(delegate, this, delegate)
-            }
-            executeWith(delegate, cl)
+                Closure stageBody = { agent?.execute(delegate) }
+                Closure cl = { stage("$name", stageBody) }
+                if (steps) {
+                    stageBody =  stageBody >> steps.rehydrate(delegate, this, delegate)
+                }
+                executeWith(delegate, cl)
 
-            this.stages.entrySet().forEach { e ->
-                e.value.execute(delegate)
-            }
-
-            if (post) {
-                this.post.execute(delegate)
+                this.stages.entrySet().forEach { e ->
+                    e.value.execute(delegate)
+                }
+            } finally {
+                this.post?.execute(delegate)
             }
         } else {
             executeWith(delegate, { echo "Skipping stage $name" })
